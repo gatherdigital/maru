@@ -6,6 +6,11 @@
 
 [Upgrade Instructions](https://maru.readme.io/v0.12/docs/upgrade-instructions-from-v011) From v0.11 to v0.12
 
+## v0.13.3 (2026-12-09)
+* gatherdigital fork of maru 0.13.2. Not an upstream release.
+* Bugfix
+  * Call zero-arity module functions with parentheses. Elixir 1.17 and later warn for the `module.function` form.
+
 ## v0.13.2 (2018-08-23)
 * Enhancements
   * Check `json_library` compile time

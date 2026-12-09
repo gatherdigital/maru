@@ -26,7 +26,7 @@ defmodule Mix.Tasks.Maru.Routes do
 
       (servers = Mix.Maru.servers()) != [] ->
         for module <- servers do
-          generate_module(module.__plug__, [])
+          generate_module(module.__plug__(), [])
         end
 
       Code.ensure_loaded?(Phoenix) ->
@@ -37,7 +37,7 @@ defmodule Mix.Tasks.Maru.Routes do
               kind: :forward,
               path: path,
               plug: module
-            } <- phoenix_module.__routes__ do
+            } <- phoenix_module.__routes__() do
           try do
             prefix = path |> String.split("/", trim: true)
             generate_module(module, prefix)
@@ -56,7 +56,7 @@ defmodule Mix.Tasks.Maru.Routes do
 
     adapter = Maru.Builder.Versioning.get_adapter(config[:using])
 
-    module.__routes__
+    module.__routes__()
     |> Enum.sort_by(fn route -> route.version end)
     |> Enum.map(&generate_route(&1, adapter, prefix))
     |> Enum.map(&IO.puts/1)
